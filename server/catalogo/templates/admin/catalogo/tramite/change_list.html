@@ -1,0 +1,8 @@
+{% extends "admin/change_list.html" %}
+{% block object-tools-items %}
+{{ block.super }}
+{% if puede_exportar %}
+<li><a href="{% url 'admin:catalogo_tramite_exportar' 'csv' %}">Exportar todos (CSV)</a></li>
+<li><a href="{% url 'admin:catalogo_tramite_exportar' 'xlsx' %}">Exportar todos (Excel)</a></li>
+{% endif %}
+{% endblock %}

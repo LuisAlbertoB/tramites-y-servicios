@@ -1,0 +1,163 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Page-1" id="_NxkZxrAUKyD7G-pKWkw">
+    <mxGraphModel dx="1722" dy="1631" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-1" target="uI7qx45GxQ_3-f3pIYAr-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-1" value="Usuario no registrados&lt;div&gt;(Publico general)&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="80" y="130" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-2" target="uI7qx45GxQ_3-f3pIYAr-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-2" value="Catalogo de Tramites y servicios publicados" style="swimlane;whiteSpace=wrap;html=1;startSize=40;" parent="1" vertex="1">
+          <mxGeometry x="210" y="40" width="200" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-3" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Dependencia:&lt;/h1&gt;&lt;p&gt;tramite;&lt;/p&gt;&lt;p&gt;tramite;&lt;/p&gt;&lt;p&gt;tramite.&lt;/p&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" parent="uI7qx45GxQ_3-f3pIYAr-2" vertex="1">
+          <mxGeometry x="10" y="40" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-4" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Dependencia:&lt;/h1&gt;&lt;p&gt;tramite;&lt;/p&gt;&lt;p&gt;tramite;&lt;/p&gt;&lt;p&gt;tramote&lt;/p&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" parent="uI7qx45GxQ_3-f3pIYAr-2" vertex="1">
+          <mxGeometry x="10" y="160" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-5" value="&quot;Interfaz&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="270" y="10" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-7" target="uI7qx45GxQ_3-f3pIYAr-14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-7" value="Ver tramite" style="swimlane;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="530" y="130" width="200" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-11" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px; background-color: rgb(169, 196, 235);&quot;&gt;&quot;Ficha de informacion básica para comenzar el tramite.&quot;&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="uI7qx45GxQ_3-f3pIYAr-7" vertex="1">
+          <mxGeometry y="43" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-12" value="&lt;i&gt;&lt;u&gt;&lt;font style=&quot;color: rgb(0, 0, 102);&quot;&gt;&quot;Ver mas informacion&quot;&lt;/font&gt;&lt;/u&gt;&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="uI7qx45GxQ_3-f3pIYAr-7" vertex="1">
+          <mxGeometry x="40" y="150" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-9" value="click en tramite" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="420" y="230" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-10" value="&quot;Interfaz&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="595" y="100" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-14" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;institucion responsable; X&lt;/div&gt;&lt;div&gt;homoclave;&lt;/div&gt;&lt;div&gt;nombre del tramite;&lt;/div&gt;&lt;div&gt;descripcion;&lt;/div&gt;&lt;div&gt;fundamento Juridico que da origen al tramite;&lt;/div&gt;&lt;div&gt;requicitos;&lt;/div&gt;&lt;div&gt;modalida;&lt;/div&gt;&lt;div&gt;vinculo&lt;/div&gt;&lt;div&gt;genera pago de derechos, si, no, fundamento;&lt;/div&gt;&lt;div&gt;tiempo de respuesta;&lt;/div&gt;&lt;div&gt;vigencia del tramite;&lt;/div&gt;&lt;div&gt;ubicacion en la que se presenta;&lt;/div&gt;&lt;div&gt;&lt;br&gt;fecha en la que se elabora el registro&lt;br&gt;fecha de ultima actualizacion&lt;/div&gt;&lt;div&gt;id_usuario_quien crea el registro&lt;br&gt;id_usuario_quien modifico&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="250" y="450" width="295" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-15" value="&quot;Objeto&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="362.5" y="420" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-16" value="&lt;b&gt;Informacion del Tramite&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="327.5" y="460" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-18" value="click en ver mas" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="630" y="360" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-19" target="uI7qx45GxQ_3-f3pIYAr-23" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-19" value="Sujeto Obligado" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="790" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-21" value="Menu Principal" style="swimlane;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="140" y="970" width="400" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-23" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Opciones para el Sujeto Obligado&lt;/h1&gt;&lt;p&gt;&quot;Publicar nuevo Tramite&quot;&lt;/p&gt;&lt;p&gt;&quot;Modificar Tramite existente&quot;&lt;/p&gt;&lt;p&gt;&quot;Eliminar Tramite Existente&quot;&lt;/p&gt;&lt;p&gt;&quot;configuraciones&quot;&lt;/p&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;align=center;" parent="uI7qx45GxQ_3-f3pIYAr-21" vertex="1">
+          <mxGeometry y="20" width="400" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-22" value="&quot;Interfaz&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="305" y="940" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-25" target="uI7qx45GxQ_3-f3pIYAr-39" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-25" value="Formulario de Captura Nuevo Tramite" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" parent="1" vertex="1">
+          <mxGeometry x="595" y="1100" width="200" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-26" value="&quot;Interfaz&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="660" y="1070" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-23" target="uI7qx45GxQ_3-f3pIYAr-25" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-28" value="click en nuevo tramite" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="420" y="1180" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-32" value="click en publicar" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="790" y="1170" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-33" value="Ficha básica de tramite" style="swimlane;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="770" y="-420" width="350" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-45" value="&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;institucion responsable; X&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;homoclave;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;nombre del tramite;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;descripcion;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;fundamento Juridico que da origen al tramite;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;requicitos;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;modalida;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;vinculo&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;genera pago de derechos, si, no, fundamento;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;tiempo de respuesta;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;vigencia del tramite;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;ubicacion en la que se presenta;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap;&quot;&gt;Formato de solicitud;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="uI7qx45GxQ_3-f3pIYAr-33" vertex="1">
+          <mxGeometry x="50" y="190" width="270" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-11" target="uI7qx45GxQ_3-f3pIYAr-33" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-37" value="La institucion es el sujeto obligado que estan reprecentando." style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="-95" y="518" width="350" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-38" value="La homoclave se configura con las siglas SECRETARIA+DIRECCIOM+Num.Consecutivo" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="-320" y="588" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-39" target="uI7qx45GxQ_3-f3pIYAr-14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-39" value="Revicion y Validacion" style="whiteSpace=wrap;html=1;aspect=fixed;" parent="1" vertex="1">
+          <mxGeometry x="850" y="870" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-40" value="&quot;Proceso&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="850" y="840" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-43" value="Autoridad de Simplificacion y Digitalizacion" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="940" y="900" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-46" value="Menu de Matriz de Refrencia" style="swimlane;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-130" y="1260" width="360" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-47" value="ordenamiento juridico&lt;div&gt;(Modificar normativa existente&lt;/div&gt;&lt;div&gt;Eliminar&lt;/div&gt;&lt;div&gt;crear nuevo)&lt;/div&gt;&lt;div&gt;Actualizar informacion de depencias y direcciones&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="-98" y="1308" width="290" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="uI7qx45GxQ_3-f3pIYAr-23" target="uI7qx45GxQ_3-f3pIYAr-46" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-49" value="click en conficguraciones" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry y="1178" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-50" value="Formulario para capturar informacion de dependencia y direccion" style="swimlane;whiteSpace=wrap;html=1;startSize=50;" parent="1" vertex="1">
+          <mxGeometry x="-295" y="1510" width="255" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-52" value="nombre, siglas, ubicacion, domicilio, datos de contacto" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="uI7qx45GxQ_3-f3pIYAr-50" vertex="1">
+          <mxGeometry x="-35" y="100" width="310" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-53" value="" style="swimlane;startSize=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="1280" width="200" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-54" value="fundamento juridico,&lt;br&gt;link," style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="345" y="1333" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="VmBEH6n1RbTXMpQQpihr-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uI7qx45GxQ_3-f3pIYAr-56" target="tYOtUELdV97wH1f7A55O-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uI7qx45GxQ_3-f3pIYAr-56" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="820" y="1780" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tYOtUELdV97wH1f7A55O-1" value="Menu de administrador" style="swimlane;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="465" y="1690" width="200" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="tYOtUELdV97wH1f7A55O-2" value="Configuraciones de usuarios(&lt;div&gt;crear&lt;/div&gt;&lt;div&gt;modificar&lt;/div&gt;&lt;div&gt;eliminar)&lt;div&gt;Genrar reporte tabulado&lt;/div&gt;&lt;div&gt;nueva direccion&lt;/div&gt;&lt;div&gt;nueva depencia&lt;/div&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="tYOtUELdV97wH1f7A55O-1" vertex="1">
+          <mxGeometry x="10" y="40" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="VmBEH6n1RbTXMpQQpihr-1" value="&quot;Interfaz&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="-90" y="1230" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="VmBEH6n1RbTXMpQQpihr-3" value="&quot;Interfaz&quot;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="530" y="1660" width="70" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

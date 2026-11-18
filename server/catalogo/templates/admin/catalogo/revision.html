@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><a href="{% url 'admin:catalogo_tramite_change' tramite.pk %}">Volver al trámite</a></p>
+<p>Estado actual: <strong>{{ tramite.get_estado_display }}</strong></p>
+{% if opciones %}
+<h2>Registrar decisión</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="default">Guardar decisión</button>
+</form>
+{% endif %}
+<h2>Historial de revisión</h2>
+{% for revision in revisiones %}
+<div class="module" style="padding: 1em">
+  <p><strong>{{ revision.autor }}</strong> · {{ revision.creado }} · {{ revision.accion }}</p>
+  <p>{{ revision.estado_anterior }} → {{ revision.estado_nuevo }}</p>
+  {% if revision.comentario %}<p>{{ revision.comentario|linebreaksbr }}</p>{% endif %}
+  {% if revision.pendiente %}
+    <p><strong>Observación pendiente</strong></p>
+    {% if puede_atender %}
+    <form method="post">{% csrf_token %}<button type="submit" name="atender" value="{{ revision.pk }}">Marcar como atendida</button></form>
+    {% endif %}
+  {% elif revision.atendido_por %}
+    <p>Atendida por {{ revision.atendido_por }} el {{ revision.atendido_en }}.</p>
+  {% endif %}
+</div>
+{% empty %}
+<p>Aún no hay revisiones.</p>
+{% endfor %}
+{% endblock %}

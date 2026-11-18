@@ -1,0 +1,9 @@
+server/.venv/
+server/db.sqlite3
+server/__pycache__/
+**/__pycache__/
+*.py[cod]
+client/node_modules/
+client/.next/
+.env
+.env.local

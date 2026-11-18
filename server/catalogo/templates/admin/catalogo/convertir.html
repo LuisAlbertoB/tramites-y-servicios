@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><a href="{% url 'admin:catalogo_registroimportado_change' registro.pk %}">Volver al registro de origen</a></p>
+<p>Selecciona la dirección responsable y el tipo. El registro se creará como borrador y conservará el vínculo a su fuente original; verifica toda la información antes de enviarlo.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="default">Crear borrador</button>
+</form>
+{% endblock %}
