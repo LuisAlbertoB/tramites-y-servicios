@@ -1,0 +1,105 @@
+:root {
+  --wine: #785018;
+  --green: #393a37;
+  --gold: #c48c3a;
+}
+
+body {
+  font-family: Roboto, "Public Sans", Arial, sans-serif;
+}
+
+button:hover,
+.button-link:hover {
+  background: #57370f;
+}
+
+:focus-visible {
+  outline-color: var(--gold);
+}
+
+.header {
+  border-top: 5px solid var(--gold);
+}
+
+.header-content {
+  min-height: 92px;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+}
+
+.brand small {
+  display: block;
+  max-width: 140px;
+  color: #53534e;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 10px 14px;
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+.main-nav a {
+  color: #242424;
+}
+
+.hero {
+  background: var(--gold);
+  color: #242424;
+}
+
+.eyebrow {
+  color: var(--wine);
+}
+
+body.alto-contraste {
+  --wine: #000;
+  --green: #000;
+  --gold: #ff0;
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 148px;
+  }
+
+  .brand small {
+    max-width: 105px;
+    font-size: 11px;
+  }
+
+  .main-nav {
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 10px;
+  }
+
+  .service-links {
+    width: 100%;
+  }
+
+  .utility-content {
+    flex-wrap: wrap;
+  }
+}

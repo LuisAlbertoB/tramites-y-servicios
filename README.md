@@ -1,6 +1,7 @@
 # Plataforma de trámites y servicios de Tuxtla Gutiérrez
 
 Plataforma en desarrollo basada en las historias de usuario, los diagramas y las plantillas Django de `dev_tools`. Incluye un catálogo público Next.js, una API Django REST Framework y una administración interna.
+Diseño institucional y resultados de despliegue: [identidad visual](doc/identidad-visual.md).
 
 ## Alcance actual
 
