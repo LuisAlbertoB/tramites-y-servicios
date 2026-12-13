@@ -4,19 +4,20 @@ from django.contrib.auth.admin import GroupAdmin, UserAdmin
 from django.contrib.auth.models import Group, User
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import path, reverse
 from django.utils.decorators import method_decorator
 from django.utils.html import format_html
 from django.views.decorators.http import require_GET
 
-from .exportacion import exportar_csv, exportar_xlsx
+from .exportacion import exportar_csv, exportar_ods, exportar_xlsx
 from .flujo import (
-    TRANSICIONES, atender_observacion, perfil_de, puede_editar_tramites,
+    TRANSICIONES, atender_observacion, perfil_de, puede_atender_observaciones, puede_editar_tramites,
     puede_eliminar_tramite, reiniciar_por_edicion, tramites_visibles, transicionar,
 )
 from .importacion import convertir_registro
-from .models import Categoria, Dependencia, Direccion, Perfil, RegistroImportado, Requisito, Revision, Tramite
+from .models import Auditoria, Categoria, Dependencia, Direccion, Perfil, RegistroImportado, Requisito, Revision, Tramite
 
 
 class SoloRoot:
@@ -61,10 +62,10 @@ class RegistroImportadoAdmin(SoloRoot, admin.ModelAdmin):
 
     @admin.display(description="Conversión a borrador")
     def conversion(self, obj):
-        if Tramite.objects.filter(origen_importado=obj).exists():
-            tramite = Tramite.objects.get(origen_importado=obj)
+        tramite = Tramite.objects.filter(Q(origen_importado=obj) | Q(fuentes_importadas=obj)).first()
+        if tramite:
             url = reverse("admin:catalogo_tramite_change", args=[tramite.pk])
-            return format_html('<a href="{}">Ver borrador vinculado</a>', url)
+            return format_html('<a href="{}">Ver trámite vinculado</a>', url)
         url = reverse("admin:catalogo_registroimportado_convertir", args=[obj.pk])
         return format_html('<a href="{}">Convertir a borrador</a>', url)
 
@@ -121,7 +122,10 @@ class TramiteAdmin(admin.ModelAdmin):
     change_list_template = "admin/catalogo/tramite/change_list.html"
     list_display = ("nombre", "homoclave", "direccion", "estado", "observaciones_pendientes")
     search_fields = ("nombre", "homoclave")
-    readonly_fields = ("estado", "homoclave", "creado_por", "origen_importado", "revision")
+    readonly_fields = (
+        "estado", "homoclave", "creado_por", "actualizado_por", "origen_importado",
+        "fuentes_importadas", "revision",
+    )
     filter_horizontal = ("categorias", "requisitos")
 
     def get_queryset(self, request):
@@ -180,6 +184,7 @@ class TramiteAdmin(admin.ModelAdmin):
             obj.creado_por = request.user
         elif form.changed_data:
             reiniciar_por_edicion(obj, request.user)
+            obj.actualizado_por = request.user
         super().save_model(request, obj, form, change)
 
     @admin.display(description="Observaciones pendientes")
@@ -213,6 +218,8 @@ class TramiteAdmin(admin.ModelAdmin):
             return exportar_csv()
         if formato == "xlsx":
             return exportar_xlsx()
+        if formato == "ods":
+            return exportar_ods()
         from django.http import Http404
         raise Http404("Formato de exportación desconocido.")
 
@@ -232,7 +239,7 @@ class TramiteAdmin(admin.ModelAdmin):
             (accion, labels[accion]) for accion, (rol_requerido, estados, _) in TRANSICIONES.items()
             if tramite.estado in estados and (request.user.is_superuser or rol == rol_requerido)
         ]
-        puede_atender = request.user.is_superuser or rol == Perfil.Rol.SUBENLACE
+        puede_atender = puede_atender_observaciones(request.user)
         form = RevisionForm(request.POST or None, opciones=opciones)
         if request.method == "POST":
             try:
@@ -273,10 +280,24 @@ class CatalogoCompartidoAdmin(admin.ModelAdmin):
         return request.user.is_superuser or (perfil is not None and perfil.rol == Perfil.Rol.SUBENLACE)
 
     def has_change_permission(self, request, obj=None):
-        return request.user.is_superuser and (obj is None or not obj.tramites.filter(estado=Tramite.Estado.PUBLICADO).exists())
+        return request.user.is_superuser and (obj is None or not obj.tramites.exists())
 
     def has_delete_permission(self, request, obj=None):
-        return request.user.is_superuser and (obj is None or not obj.tramites.filter(estado=Tramite.Estado.PUBLICADO).exists())
+        return request.user.is_superuser and (obj is None or not obj.tramites.exists())
+
+    def changeform_view(self, request, object_id=None, form_url="", extra_context=None):
+        if request.method == "POST" and object_id:
+            with transaction.atomic():
+                get_object_or_404(self.model.objects.select_for_update(), pk=object_id)
+                return super().changeform_view(request, object_id, form_url, extra_context)
+        return super().changeform_view(request, object_id, form_url, extra_context)
+
+    def delete_view(self, request, object_id, extra_context=None):
+        if request.method == "POST":
+            with transaction.atomic():
+                get_object_or_404(self.model.objects.select_for_update(), pk=object_id)
+                return super().delete_view(request, object_id, extra_context)
+        return super().delete_view(request, object_id, extra_context)
 
     def get_actions(self, request):
         actions = super().get_actions(request)
@@ -288,3 +309,22 @@ admin.site.register(Categoria, CatalogoCompartidoAdmin)
 admin.site.register(Requisito, CatalogoCompartidoAdmin)
 admin.site.register(Dependencia, type("DependenciaAdmin", (SoloRoot, admin.ModelAdmin), {}))
 admin.site.register(Direccion, type("DireccionAdmin", (SoloRoot, admin.ModelAdmin), {}))
+
+
+@admin.register(Auditoria)
+class AuditoriaAdmin(SoloRoot, admin.ModelAdmin):
+    list_display = ("creada", "actor_nombre", "accion", "content_type", "objeto_id", "relacion", "tramite")
+    list_filter = ("accion", "content_type", "creada")
+    search_fields = ("actor_nombre", "objeto_id", "relacion")
+    readonly_fields = ("creada", "actor_identificador", "actor_nombre", "content_type", "objeto_id", "tramite",
+                      "accion", "relacion", "antes", "despues")
+    date_hierarchy = "creada"
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

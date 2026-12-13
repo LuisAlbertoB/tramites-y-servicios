@@ -1,19 +1,30 @@
 from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from rest_framework import generics
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
+from rest_framework.views import APIView
 
+from .ficha_pdf import ficha_pdf
 from .models import Categoria, Dependencia, Direccion, Tramite
 from .serializers import CategoriaSerializer, DependenciaSerializer, DireccionSerializer, TramiteSerializer
+
+
+class TramitePagination(PageNumberPagination):
+    page_size = 12
+    page_size_query_param = "page_size"
+    max_page_size = 500
 
 
 class TramiteList(generics.ListAPIView):
     serializer_class = TramiteSerializer
     permission_classes = [AllowAny]
+    pagination_class = TramitePagination
 
     def get_queryset(self):
         queryset = Tramite.objects.filter(estado=Tramite.Estado.PUBLICADO).select_related(
             "direccion__dependencia"
-        ).prefetch_related("categorias", "requisitos")
+        ).prefetch_related("categorias", "requisitos", "referencias_normativas")
         query = self.request.query_params.get("q", "").strip()
         if query:
             queryset = queryset.filter(
@@ -41,7 +52,15 @@ class TramiteDetail(generics.RetrieveAPIView):
     permission_classes = [AllowAny]
     queryset = Tramite.objects.filter(estado=Tramite.Estado.PUBLICADO).select_related(
         "direccion__dependencia"
-    ).prefetch_related("categorias", "requisitos")
+    ).prefetch_related("categorias", "requisitos", "referencias_normativas")
+
+
+class TramiteFichaPDF(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, pk):
+        tramite = get_object_or_404(TramiteDetail.queryset, pk=pk)
+        return ficha_pdf(tramite)
 
 
 class FiltroList(generics.ListAPIView):

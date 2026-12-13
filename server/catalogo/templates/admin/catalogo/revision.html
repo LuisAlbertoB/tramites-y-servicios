@@ -2,6 +2,19 @@
 {% block content %}
 <p><a href="{% url 'admin:catalogo_tramite_change' tramite.pk %}">Volver al trámite</a></p>
 <p>Estado actual: <strong>{{ tramite.get_estado_display }}</strong></p>
+<h2>Datos del trámite</h2>
+<p><strong>{{ tramite.nombre }}</strong> · {{ tramite.homoclave }}</p>
+{% if tramite.descripcion %}<p>{{ tramite.descripcion|linebreaksbr }}</p>{% endif %}
+{% if tramite.categorias.exists %}
+<p><strong>Temática:</strong> {% for categoria in tramite.categorias.all %}{{ categoria.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+<p><strong>Dirección del Ayuntamiento:</strong> {{ tramite.ubicacion|default:tramite.direccion.ubicacion }}</p>
+{% if tramite.direccion.latitud and tramite.direccion.longitud %}
+<p><strong>Coordenadas:</strong> {{ tramite.direccion.latitud }}, {{ tramite.direccion.longitud }}</p>
+{% endif %}
+{% if tramite.direccion.mapa_vinculo %}
+<p><a href="{{ tramite.direccion.mapa_vinculo }}" target="_blank" rel="noopener noreferrer">Abrir ubicación en el mapa ↗</a></p>
+{% endif %}
 {% if opciones %}
 <h2>Registrar decisión</h2>
 <form method="post">
@@ -15,6 +28,7 @@
 <div class="module" style="padding: 1em">
   <p><strong>{{ revision.autor }}</strong> · {{ revision.creado }} · {{ revision.accion }}</p>
   <p>{{ revision.estado_anterior }} → {{ revision.estado_nuevo }}</p>
+  {% if revision.aclaracion_de_id %}<p>Aclaración del comentario #{{ revision.aclaracion_de_id }}.</p>{% endif %}
   {% if revision.comentario %}<p>{{ revision.comentario|linebreaksbr }}</p>{% endif %}
   {% if revision.pendiente %}
     <p><strong>Observación pendiente</strong></p>

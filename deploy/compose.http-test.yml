@@ -1,0 +1,13 @@
+services:
+  api:
+    environment:
+      DJANGO_PUBLIC_HTTP_TEST: "1"
+      DJANGO_ALLOWED_HOSTS: ${DOMAIN:?Configura DOMAIN},${PUBLIC_IP:?Configura PUBLIC_IP},api,127.0.0.1,localhost
+  web:
+    environment:
+      CATALOGO_DATOS_DEMO: "1"
+  proxy:
+    ports: !override
+      - "80:80"
+    volumes:
+      - ./Caddyfile.http-test:/etc/caddy/Caddyfile:ro

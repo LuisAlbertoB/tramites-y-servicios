@@ -4,7 +4,7 @@
 |---|---|
 | Producto | Plataforma Digital de Trámites y Servicios del Ayuntamiento Municipal de Tuxtla Gutiérrez |
 | Tipo de documento | Guía de transferencia técnica y operación |
-| Versión de esta guía | 1.1 |
+| Versión de esta guía | 1.2 |
 | Estado | Borrador de entrega para revisión y aceptación institucional |
 | Fecha de revisión | 13 de diciembre de 2026 |
 | Responsable receptor | Departamento de Tecnología del Ayuntamiento (por confirmar) |
@@ -28,7 +28,7 @@ Esta entrega no certifica por sí sola la exactitud jurídica o institucional de
 
 - Al corte de esta revisión, el commit de aplicación publicado en `main` era `017af864e066e9f926fd6ecef0dbed6a05e75096` (`Actualiza identidad visual municipal`).
 - El manifiesto de Next.js declara la versión `0.1.0` y el paquete como privado; esto no constituye una versión oficial del producto.
-- Al preparar esta guía, el espacio de trabajo contiene cambios funcionales modificados y archivos nuevos aún no incluidos en ese commit. Por tanto, el repositorio remoto no debe suponerse equivalente al espacio de trabajo ni utilizarse como artefacto de release hasta reconciliar, revisar, probar y publicar los cambios aprobados.
+- Al inicio de la integración del candidato, el espacio de trabajo tenía cambios funcionales modificados y archivos nuevos que no formaban parte de ese commit. La verificación de esas diferencias y la actualización del repositorio deben quedar ligadas a un commit de candidato.
 - No se declara aquí un tag, paquete binario, imagen publicada ni release oficial de GitHub. La primera release requiere la aprobación descrita en la sección 10.
 
 ### 2.2 Política de versionado recomendada
@@ -43,6 +43,7 @@ Cada release debe identificar un commit inmutable, fecha, versión de aplicació
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 1.2 | 2026-12-13 | Documenta la identificación de commit en despliegues y los resultados de validación del candidato. |
 | 1.1 | 2026-12-13 | Añade instrucciones para modificar y validar los estilos de la interfaz. |
 | 1.0 | 2026-12-13 | Primera guía consolidada de transferencia, operación y preparación de release. |
 
@@ -214,7 +215,7 @@ No se identifica un planificador (cron, Celery u otro) ni procesos en segundo pl
 | `sincronizar_fuentes_oficiales <xlsx> <pdf>` | Aplica la sincronización. Respaldar previamente y validar coincidencias/ambigüedades con el dueño de datos. |
 | `crear_usuarios_demo` | Crea usuarios temporales para pruebas e imprime contraseñas; solo entornos controlados, salida no debe ir a logs compartidos. |
 | `restablecer_password <usuario>` | Emite/restablece una contraseña; ejecutar en terminal privada y entregar por canal institucional seguro. |
-| Health check `/api/health/` | Confirma disponibilidad de API y conexión a base mediante `SELECT 1`; no confirma que catálogo, autenticación, DNS o integraciones funcionen. |
+| Health check `/api/health/` | Confirma disponibilidad de API y conexión a base mediante `SELECT 1`, y devuelve la revisión `APP_RELEASE_COMMIT`; no confirma que catálogo, autenticación, DNS o integraciones funcionen. |
 
 Las operaciones de importación, sincronización, creación de cuentas y despliegue deben contar con un responsable, autorización, respaldo si afectan datos y evidencia de ejecución. No ejecutar repetidamente con fuentes modificadas sin entender la idempotencia y las reglas de conciliación descritas en el README.
 
@@ -246,7 +247,7 @@ El último comando corre desde `client/` (la ruta de prueba es relativa al direc
 | Accesibilidad | Teclado, foco visible, etiquetas, lector de pantalla, contraste y zoom; registrar resultados y defectos. |
 | Navegador | Flujos completos en navegadores soportados sobre dominio/IP de staging; no confundir pruebas localhost con producción. |
 
-La ejecución de las pruebas unitarias no sustituye pruebas de aceptación institucional, evaluación de seguridad ni validación de contenido oficial. Adjuntar informe fechado y asociado al hash del commit de release.
+La ejecución de las pruebas unitarias no sustituye pruebas de aceptación institucional, evaluación de seguridad ni validación de contenido oficial. La CI de [GitHub Actions](../.github/workflows/ci.yml) ejecuta las suites backend, migraciones y cliente en cambios a `main` y pull requests. Adjuntar su resultado, informe de aceptación y hash del commit de release.
 
 ## 9. Implementación, despliegue y recuperación
 
@@ -284,11 +285,11 @@ Proteger claves SSH fuera del repositorio. La transferencia exige verificación 
 
 ### 9.3 Procedimiento de despliegue
 
-1. Aprobar el commit y confirmar que no se despliegan cambios no revisados.
+1. Aprobar el commit y confirmar que no se despliegan cambios no revisados. `deploy/deploy.sh` rechaza archivos locales modificados dentro de las rutas que transfiere.
 2. Preparar infraestructura, DNS, firewall, clave y huella SSH, secretos y archivo de entorno.
 3. Validar `DOMAIN` o `PUBLIC_IP` contra el host destino y confirmar almacenamiento/persistencia.
 4. Ejecutar `bash deploy/deploy.sh` con las variables requeridas, conforme a los ejemplos del README. `SYNC_OFFICIAL_DATA=1` solo con autorización del dueño de datos y tras revisar el `--dry-run`.
-5. Verificar respaldo previo, migraciones, estado de servicios, certificado y HTTP 200 para portal y API.
+5. Verificar respaldo previo, migraciones, estado de servicios, certificado y HTTP 200 para portal y API. Comparar `revision` de `/api/health/` con el hash completo desplegado, verificar la etiqueta OCI `org.opencontainers.image.revision` de ambas imágenes y confirmar el atributo `data-release-commit` en el HTML del catálogo.
 6. Crear el superusuario institucional mediante el comando de Django documentado en README; entregar credenciales por gestor seguro y aplicar MFA si la infraestructura institucional ofrece esa capacidad.
 7. Probar inicio/cierre de sesión, CSRF, roles, flujo completo, datos publicados, enlaces, PDF y exportaciones en navegador.
 8. Guardar evidencia de versión/hash, pruebas, migraciones, respaldo, responsables y aprobación.
@@ -321,6 +322,8 @@ Los respaldos contienen información operativa y deben protegerse como datos sen
 
 No existe una política de retención, monitoreo centralizado, SLA, rotación de logs ni proceso formal de respuesta a incidentes establecido por este repositorio; definirlos con el área receptora antes de operación.
 
+La comprobación local `manage.py check --deploy` reportó advertencias de Django sobre `SECURE_HSTS_INCLUDE_SUBDOMAINS` y `SECURE_HSTS_PRELOAD`; el valor de prueba de `SECRET_KEY` también produce la advertencia esperada de clave débil. No habilitar HSTS para subdominios o preload sin confirmar que todos los subdominios institucionales usan HTTPS; repetir la comprobación con el dominio y secreto reales de staging antes de aceptar producción.
+
 ### 10.2 Puerta de aprobación del primer release
 
 La release inicial queda bloqueada hasta completar y registrar:
@@ -328,6 +331,7 @@ La release inicial queda bloqueada hasta completar y registrar:
 - [ ] Decidir el alcance y número oficial de versión con propietario institucional.
 - [ ] Revisar el estado de Git; decidir qué cambios funcionales pendientes se incluyen, integrar los aprobados en commits revisables y excluir artefactos, datos privados y secretos.
 - [ ] Ejecutar pruebas en el commit exacto; corregir fallos y conservar resultados.
+- [ ] Confirmar que CI esté verde y decidir con Tecnología la política HSTS de subdominios y preload para el dominio institucional.
 - [ ] Resolver pendientes de aceptación del README, especialmente exactitud de fuentes y vínculos oficiales, accesibilidad y evaluación de seguridad.
 - [ ] Confirmar dominio, DNS, TLS, firewall, credenciales nominales, respaldo externo y restauración.
 - [ ] Validar datos y contenido con las dependencias responsables; separar datos demo de datos aprobados.
@@ -362,7 +366,11 @@ Hay procedimientos de prueba por IP, incluidos modos HTTP temporal y HTTPS por I
 
 ### ¿Qué hace el health check?
 
-Comprueba que la API responde y puede consultar la base. No prueba permisos, login, catálogo correcto, certificados vistos desde cada navegador ni disponibilidad de proveedores externos.
+Comprueba que la API responde y puede consultar la base; además informa la revisión del código que se desplegó. El HTML del catálogo incluye el mismo hash en `data-release-commit`. No prueba permisos, login, catálogo correcto, certificados vistos desde cada navegador ni disponibilidad de proveedores externos.
+
+### ¿Cómo confirmo que la EC2 ejecuta el commit esperado?
+
+Consulta `https://DOMINIO/api/health/` y compara el campo `revision` con `git rev-parse HEAD` del commit aprobado. En el HTML de `/`, inspecciona el atributo `data-release-commit`. Si aparece `unknown` o los valores no coinciden, no consideres verificado el despliegue; revisa Compose, reconstruye las imágenes desde el commit aprobado y vuelve a ejecutar las pruebas de humo.
 
 ### ¿Qué pasa si edito un trámite ya publicado?
 

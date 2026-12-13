@@ -1,0 +1,34 @@
+http://:80 {
+	encode zstd gzip
+
+	header {
+		-X-Powered-By
+		-Strict-Transport-Security
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	@public_api {
+		path /api/health/ /api/tramites/ /api/dependencias/ /api/direcciones/ /api/categorias/
+	}
+	@public_detail path_regexp ^/api/tramites/[0-9]+/$
+
+	handle @public_api {
+		reverse_proxy api:8000
+	}
+	handle @public_detail {
+		reverse_proxy api:8000
+	}
+	handle /api* {
+		respond "API interna no disponible por HTTP." 403
+	}
+	handle /admin* {
+		respond "Administración no disponible por HTTP." 403
+	}
+	handle /static/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

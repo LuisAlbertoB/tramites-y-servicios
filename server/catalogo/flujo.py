@@ -47,11 +47,11 @@ def puede_eliminar_tramite(usuario, tramite):
     )
 
 
-def reiniciar_por_edicion(tramite, usuario):
+def reiniciar_por_edicion(tramite, usuario, comentario=""):
     if tramite.estado != Tramite.Estado.BORRADOR:
         Revision.objects.create(
-            tramite=tramite, autor=usuario, accion="editar",
-            estado_anterior=tramite.estado, estado_nuevo=Tramite.Estado.BORRADOR,
+            tramite=tramite, autor=usuario, accion=Revision.Accion.EDITAR,
+            estado_anterior=tramite.estado, estado_nuevo=Tramite.Estado.BORRADOR, comentario=comentario,
         )
         tramite.estado = Tramite.Estado.BORRADOR
 
@@ -64,6 +64,77 @@ TRANSICIONES = {
     "devolver_asesor": (Perfil.Rol.ASESOR, {Tramite.Estado.REVISION_FINAL}, Tramite.Estado.RECHAZADO),
     "retirar": (Perfil.Rol.ASESOR, {Tramite.Estado.PUBLICADO}, Tramite.Estado.RECHAZADO),
 }
+
+ETIQUETAS_TRANSICIONES = {
+    "enviar": "Enviar a revisión de dependencia",
+    "validar": "Enviar a revisión final",
+    "devolver_enlace": "Devolver a corrección",
+    "publicar": "Publicar",
+    "devolver_asesor": "Devolver a corrección",
+    "retirar": "Retirar de publicación",
+}
+
+
+def acciones_disponibles(usuario, tramite):
+    perfil = perfil_de(usuario)
+    return [
+        {
+            "accion": accion,
+            "etiqueta": ETIQUETAS_TRANSICIONES[accion],
+            "requiere_comentario": rol == Perfil.Rol.ASESOR or accion == "devolver_enlace",
+        }
+        for accion, (rol, estados, _) in TRANSICIONES.items()
+        if tramite.estado in estados and (usuario.is_superuser or (perfil and perfil.rol == rol))
+    ]
+
+
+def puede_atender_observaciones(usuario):
+    perfil = perfil_de(usuario)
+    return usuario.is_superuser or (perfil is not None and perfil.rol in (Perfil.Rol.SUBENLACE, Perfil.Rol.ENLACE))
+
+
+def puede_aclarar_comentarios(usuario):
+    perfil = perfil_de(usuario)
+    return bool(usuario.is_authenticated and usuario.is_active and usuario.is_staff and (
+        usuario.is_superuser or (perfil is not None and perfil.rol == Perfil.Rol.ASESOR)
+    ))
+
+
+@transaction.atomic
+def aclarar_comentario(usuario, revision_id, comentario):
+    if not puede_aclarar_comentarios(usuario):
+        raise PermissionDenied("Tu rol no permite aclarar comentarios.")
+    original = Revision.objects.filter(pk=revision_id, tramite__in=tramites_visibles(usuario)).first()
+    if original is None:
+        raise PermissionDenied("No tienes acceso a este comentario.")
+    tramite = Tramite.objects.select_for_update().filter(pk=original.tramite_id).first()
+    original = Revision.objects.select_for_update().filter(pk=revision_id, tramite=tramite).first() if tramite else None
+    if original is None:
+        raise PermissionDenied("No tienes acceso a este comentario.")
+    comentario = comentario.strip()
+    if not comentario:
+        raise ValidationError("Debes incluir una aclaración.")
+    if not original.comentario:
+        raise ValidationError("La revisión seleccionada no contiene un comentario.")
+    return Revision.objects.create(
+        tramite=tramite, autor=usuario, accion=Revision.Accion.ACLARAR,
+        estado_anterior=tramite.estado, estado_nuevo=tramite.estado,
+        comentario=comentario, aclaracion_de=original,
+    )
+
+
+@transaction.atomic
+def comentar(usuario, tramite_id, comentario):
+    tramite = tramites_visibles(usuario).select_for_update().filter(pk=tramite_id).first()
+    if not tramite:
+        raise PermissionDenied("No tienes acceso a este trámite.")
+    comentario = comentario.strip()
+    if not comentario:
+        raise ValidationError("Debes incluir un comentario.")
+    return Revision.objects.create(
+        tramite=tramite, autor=usuario, accion=Revision.Accion.COMENTAR, estado_anterior=tramite.estado,
+        estado_nuevo=tramite.estado, comentario=comentario, pendiente=True,
+    )
 
 
 @transaction.atomic
@@ -86,7 +157,8 @@ def transicionar(usuario, tramite_id, accion, comentario=""):
         raise ValidationError("Atiende las observaciones pendientes antes de enviar el trámite.")
     anterior = tramite.estado
     tramite.estado = destino
-    tramite.save(update_fields=["estado", "actualizado"])
+    tramite.actualizado_por = usuario
+    tramite.save(update_fields=["estado", "actualizado", "actualizado_por"])
     Revision.objects.create(
         tramite=tramite, autor=usuario, accion=accion, estado_anterior=anterior,
         estado_nuevo=destino, comentario=comentario,
@@ -100,8 +172,7 @@ def atender_observacion(usuario, revision_id):
     revision = Revision.objects.select_for_update().select_related("tramite").filter(pk=revision_id).first()
     if not revision or not tramites_visibles(usuario).filter(pk=revision.tramite_id).exists():
         raise PermissionDenied("No tienes acceso a esta observación.")
-    perfil = perfil_de(usuario)
-    if not usuario.is_superuser and (not perfil or perfil.rol != Perfil.Rol.SUBENLACE):
+    if not puede_atender_observaciones(usuario):
         raise PermissionDenied("Tu rol no permite atender esta observación.")
     if not revision.pendiente:
         raise ValidationError("Esta observación ya fue atendida.")

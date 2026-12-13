@@ -7,3 +7,8 @@ client/node_modules/
 client/.next/
 .env
 .env.local
+deploy/.env.production
+deploy/backups/
+deploy/credenciales-demo.txt
+# Legacy bundle contains prefilled secrets; keep it out of source control.
+doc/deploy.zip

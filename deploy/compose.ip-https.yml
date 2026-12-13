@@ -1,0 +1,17 @@
+services:
+  api:
+    environment:
+      CATALOGO_DATOS_DEMO: ${CATALOGO_DATOS_DEMO:-1}
+      DJANGO_PUBLIC_HTTP_TEST: "0"
+      DJANGO_ALLOWED_HOSTS: ${PUBLIC_IP:?Configura PUBLIC_IP},api,127.0.0.1,localhost
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://${PUBLIC_IP:?Configura PUBLIC_IP}
+  web:
+    environment:
+      CATALOGO_DATOS_DEMO: ${CATALOGO_DATOS_DEMO:-1}
+  proxy:
+    environment:
+      PUBLIC_IP: ${PUBLIC_IP:?Configura PUBLIC_IP}
+    volumes: !override
+      - ./Caddyfile.ip-https:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config

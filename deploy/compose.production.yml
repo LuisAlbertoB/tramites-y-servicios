@@ -1,0 +1,126 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Configura DB_NAME}
+      POSTGRES_USER: ${DB_USER:?Configura DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/docker/api.Dockerfile
+      args:
+        APP_RELEASE_COMMIT: ${APP_RELEASE_COMMIT:-unknown}
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      DB_ENGINE: postgresql
+      DB_HOST: db
+      DB_PORT: 5432
+      APP_RELEASE_COMMIT: ${APP_RELEASE_COMMIT:-unknown}
+      DJANGO_ALLOWED_HOSTS: ${DOMAIN:?Configura DOMAIN},api,127.0.0.1,localhost
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://${DOMAIN:?Configura DOMAIN}
+    expose:
+      - "8000"
+    volumes:
+      - static_data:/app/staticfiles
+    networks:
+      - edge
+      - data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; req=urllib.request.Request('http://127.0.0.1:8000/api/health/', headers={'X-Forwarded-Proto':'https'}); urllib.request.urlopen(req, timeout=5)"
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 45s
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/docker/web.Dockerfile
+      args:
+        APP_RELEASE_COMMIT: ${APP_RELEASE_COMMIT:-unknown}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      API_URL: http://api:8000/api
+      APP_RELEASE_COMMIT: ${APP_RELEASE_COMMIT:-unknown}
+      NEXT_TELEMETRY_DISABLED: "1"
+      CATALOGO_DATOS_DEMO: ${CATALOGO_DATOS_DEMO:-0}
+      INSTITUCIONAL_TRANSPARENCIA_URL: ${INSTITUCIONAL_TRANSPARENCIA_URL:-}
+      INSTITUCIONAL_PRIVACIDAD_URL: ${INSTITUCIONAL_PRIVACIDAD_URL:-}
+      INSTITUCIONAL_TERMINOS_URL: ${INSTITUCIONAL_TERMINOS_URL:-}
+      INSTITUCIONAL_QUEJAS_URL: ${INSTITUCIONAL_QUEJAS_URL:-}
+      INSTITUCIONAL_PAGOS_URL: ${INSTITUCIONAL_PAGOS_URL:-}
+      INSTITUCIONAL_CONTACTO_URL: ${INSTITUCIONAL_CONTACTO_URL:-}
+      SERVICIO_VENTANILLA_URL: ${SERVICIO_VENTANILLA_URL:-}
+      SERVICIO_CITAS_URL: ${SERVICIO_CITAS_URL:-}
+      SERVICIO_FOLIO_URL: ${SERVICIO_FOLIO_URL:-}
+      SERVICIO_SEGUIMIENTO_URL: ${SERVICIO_SEGUIMIENTO_URL:-}
+    expose:
+      - "3000"
+    networks:
+      - edge
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 45s
+
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Configura DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  static_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  edge:
+  data:
+    internal: true
