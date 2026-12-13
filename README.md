@@ -76,7 +76,7 @@ El [HTML de muestra](doc/sketch/stitch_gu_a_de_tr_mites_municipales/code.html) c
 - **Búsqueda semántica:** queda pospuesta por falta de modelo local aprobado e infraestructura dedicada. La coincidencia textual sigue disponible.
 - **Datos y vínculos oficiales:** no se completan ni se verifican registros, requisitos, costos o enlaces sin autorización institucional.
 - **Accesibilidad:** se implementaron salto al contenido, nombres descriptivos, contraste alto y texto grande; falta una evaluación integral con teclado, lectores de pantalla, contraste automático y traducción autorizada.
-- **Pruebas:** se ejecutaron 90 pruebas Django y 24 pruebas Node de la interfaz en el árbol actual. Falta ampliar el recorrido E2E completo sobre producción con servicios reales y volver a ejecutar estas suites en el commit final de release.
+- **Pruebas:** pasan 90 pruebas Django dentro de la imagen API y 24 pruebas Node; también pasa `npm run build`. La primera ejecución de GitHub Actions falló porque el runner no tenía `pdftotext`; el workflow ya se corrigió para instalar Poppler y falta confirmar una ejecución verde. No se ha hecho E2E del candidato en EC2.
 - **Seguridad:** pasan pruebas de CSRF, permisos, sesiones y aislamiento funcional. Falta una revisión externa autorizada y un plan formal de restauración y respuesta a incidentes.
 - **Datos ficticios:** están permitidos solo para demostración y deben conservarse etiquetados como no verificados.
 

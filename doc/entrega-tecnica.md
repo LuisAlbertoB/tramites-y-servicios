@@ -4,7 +4,7 @@
 |---|---|
 | Producto | Plataforma Digital de Trámites y Servicios del Ayuntamiento Municipal de Tuxtla Gutiérrez |
 | Tipo de documento | Guía de transferencia técnica y operación |
-| Versión de esta guía | 1.2 |
+| Versión de esta guía | 1.3 |
 | Estado | Borrador de entrega para revisión y aceptación institucional |
 | Fecha de revisión | 13 de diciembre de 2026 |
 | Responsable receptor | Departamento de Tecnología del Ayuntamiento (por confirmar) |
@@ -26,9 +26,10 @@ Esta entrega no certifica por sí sola la exactitud jurídica o institucional de
 
 ### 2.1 Estado revisado
 
-- Al corte de esta revisión, el commit de aplicación publicado en `main` era `017af864e066e9f926fd6ecef0dbed6a05e75096` (`Actualiza identidad visual municipal`).
+- El candidato funcional se publicó en `main` en `3d9a66b` (`Integra módulos y prepara candidato desplegable`). GitHub Actions detectó en su primera ejecución que el runner no tenía `pdftotext`; el workflow se corrigió en un commit posterior y la repetición sigue pendiente. Para cualquier despliegue se debe tomar el hash completo actual de `main`, no asumir que la EC2 está sincronizada.
 - El manifiesto de Next.js declara la versión `0.1.0` y el paquete como privado; esto no constituye una versión oficial del producto.
-- Al inicio de la integración del candidato, el espacio de trabajo tenía cambios funcionales modificados y archivos nuevos que no formaban parte de ese commit. La verificación de esas diferencias y la actualización del repositorio deben quedar ligadas a un commit de candidato.
+- La EC2 respondió `{"status":"ok"}` en `/api/health/`, pero no informa una revisión; el HTML tampoco presenta `data-release-commit`. Por tanto, no se ha demostrado paridad entre el candidato y producción ni se ha desplegado el commit nuevo.
+- El XLSX municipal está versionado, pero el PDF del acuerdo y su DOCX permanecen locales, sin seguimiento en Git, pendientes de aprobación para su distribución. La sincronización de datos oficiales debe permanecer desactivada hasta resolverlo.
 - No se declara aquí un tag, paquete binario, imagen publicada ni release oficial de GitHub. La primera release requiere la aprobación descrita en la sección 10.
 
 ### 2.2 Política de versionado recomendada
@@ -43,6 +44,7 @@ Cada release debe identificar un commit inmutable, fecha, versión de aplicació
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 1.3 | 2026-12-13 | Actualiza el estado de publicación, CI, paridad de EC2 y fuentes oficiales pendientes. |
 | 1.2 | 2026-12-13 | Documenta la identificación de commit en despliegues y los resultados de validación del candidato. |
 | 1.1 | 2026-12-13 | Añade instrucciones para modificar y validar los estilos de la interfaz. |
 | 1.0 | 2026-12-13 | Primera guía consolidada de transferencia, operación y preparación de release. |
@@ -231,7 +233,7 @@ cd ../client && npm run build
 node --test tests/detail-links.test.mjs
 ```
 
-El último comando corre desde `client/` (la ruta de prueba es relativa al directorio del cliente). Ejecutar también las pruebas adicionales presentes en el commit candidato y agregar CI reproducible antes del primer release. No usar resultados de una rama o copia de trabajo diferente al commit que se va a desplegar.
+El último comando corre desde `client/` (la ruta de prueba es relativa al directorio del cliente). Para las pruebas de sincronización PDF se requiere `poppler-utils` (`pdftotext`); el workflow de CI también instala `fonts-dejavu-core`, igual que la imagen API. El primer run del candidato descubrió la dependencia ausente en el runner; ya está añadida a CI y se debe confirmar que el nuevo run quede verde. No usar resultados de una rama o copia de trabajo diferente al commit que se va a desplegar.
 
 ### 8.2 Matriz mínima de aceptación
 
@@ -247,7 +249,7 @@ El último comando corre desde `client/` (la ruta de prueba es relativa al direc
 | Accesibilidad | Teclado, foco visible, etiquetas, lector de pantalla, contraste y zoom; registrar resultados y defectos. |
 | Navegador | Flujos completos en navegadores soportados sobre dominio/IP de staging; no confundir pruebas localhost con producción. |
 
-La ejecución de las pruebas unitarias no sustituye pruebas de aceptación institucional, evaluación de seguridad ni validación de contenido oficial. La CI de [GitHub Actions](../.github/workflows/ci.yml) ejecuta las suites backend, migraciones y cliente en cambios a `main` y pull requests. Adjuntar su resultado, informe de aceptación y hash del commit de release.
+La ejecución de las pruebas unitarias no sustituye pruebas de aceptación institucional, evaluación de seguridad ni validación de contenido oficial. La CI de [GitHub Actions](../.github/workflows/ci.yml) ejecuta las suites backend, migraciones y cliente en cambios a `main` y pull requests. Al corte de esta guía la corrección de Poppler aún espera un resultado verde; adjuntar ese resultado, informe de aceptación y hash del commit de release.
 
 ## 9. Implementación, despliegue y recuperación
 
@@ -324,6 +326,8 @@ No existe una política de retención, monitoreo centralizado, SLA, rotación de
 
 La comprobación local `manage.py check --deploy` reportó advertencias de Django sobre `SECURE_HSTS_INCLUDE_SUBDOMAINS` y `SECURE_HSTS_PRELOAD`; el valor de prueba de `SECRET_KEY` también produce la advertencia esperada de clave débil. No habilitar HSTS para subdominios o preload sin confirmar que todos los subdominios institucionales usan HTTPS; repetir la comprobación con el dominio y secreto reales de staging antes de aceptar producción.
 
+La API de la EC2 de demostración responde al health check, pero no expone el commit y el HTML no identifica la revisión. No desplegar ni declarar equivalencia hasta contar con una clave SSH autorizada, publicar y verificar el commit exacto y completar una prueba desde navegador. Mantener `SYNC_OFFICIAL_DATA=0`: el PDF fuente no está publicado ni aprobado para distribución.
+
 ### 10.2 Puerta de aprobación del primer release
 
 La release inicial queda bloqueada hasta completar y registrar:
@@ -344,9 +348,9 @@ Hasta cerrar estas condiciones, el estado apropiado es **candidato a entrega / p
 
 ## 11. Preguntas frecuentes
 
-### ¿La rama `main` equivale al producto completo que veo en el espacio de trabajo?
+### ¿La rama `main` equivale al producto que está en la EC2?
 
-No necesariamente. En la revisión del 13 de diciembre de 2026, el último commit de aplicación revisado en `main` era `017af86`; el espacio de trabajo también mostraba cambios funcionales sin publicar. Comparar `git status`, revisar diffs y acordar qué cambios pertenecen al release antes de etiquetar o desplegar.
+No está demostrado. El candidato funcional se publicó en `main`, pero la EC2 solo respondió estado `ok` y no devolvió revisión ni el atributo `data-release-commit`. Se requiere acceso SSH autorizado para desplegar el hash actual de `main`, y luego comparar los identificadores de API, HTML e imágenes antes de afirmar paridad.
 
 ### ¿Ya existe una release oficial `v1.0.0`?
 
