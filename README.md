@@ -1,6 +1,11 @@
 # Plataforma de trámites y servicios de Tuxtla Gutiérrez
 
 Plataforma en desarrollo basada en las historias de usuario, los diagramas y las plantillas Django de `dev_tools`. Incluye un catálogo público Next.js, una API Django REST Framework y una administración interna.
+
+## Documentación de entrega
+
+La [guía de entrega técnica](doc/entrega-tecnica.md) consolida requerimientos, diseño, módulos, desarrollo, automatizaciones, pruebas, despliegue, mantenimiento, preguntas frecuentes y el checklist de aprobación para la primera release oficial. Complementa la documentación funcional existente y mantiene explícitos los pendientes y las validaciones institucionales necesarias.
+
 Diseño institucional y resultados de despliegue: [identidad visual](doc/identidad-visual.md).
 
 ## Alcance actual
