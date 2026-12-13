@@ -4,7 +4,7 @@
 |---|---|
 | Producto | Plataforma Digital de Trámites y Servicios del Ayuntamiento Municipal de Tuxtla Gutiérrez |
 | Tipo de documento | Guía de transferencia técnica y operación |
-| Versión de esta guía | 1.0 |
+| Versión de esta guía | 1.1 |
 | Estado | Borrador de entrega para revisión y aceptación institucional |
 | Fecha de revisión | 13 de diciembre de 2026 |
 | Responsable receptor | Departamento de Tecnología del Ayuntamiento (por confirmar) |
@@ -43,6 +43,7 @@ Cada release debe identificar un commit inmutable, fecha, versión de aplicació
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 1.1 | 2026-12-13 | Añade instrucciones para modificar y validar los estilos de la interfaz. |
 | 1.0 | 2026-12-13 | Primera guía consolidada de transferencia, operación y preparación de release. |
 
 ## 3. Producto y alcance funcional
@@ -382,6 +383,19 @@ La configuración Compose no publica el puerto de PostgreSQL y mantiene la base 
 ### ¿Los mapas comparten datos con terceros?
 
 Sí. Al cargar el mapa incrustado, el navegador se comunica con OpenStreetMap y puede transmitir IP y coordenadas consultadas. Informar esta transferencia y validar privacidad/proveedor con el Ayuntamiento.
+
+### ¿Cómo puedo cambiar los estilos de la interfaz?
+
+Los estilos generales y de cada pantalla se mantienen en [`client/app/styles.css`](../client/app/styles.css). Los ajustes de identidad municipal —colores de marca, logotipo, encabezado y navegación responsive— están en [`client/app/identidad-oficial.css`](../client/app/identidad-oficial.css), que se importa desde [`client/app/layout.js`](../client/app/layout.js) después de la hoja general. Los controles de contraste y tamaño de texto se implementan en [`client/app/accesibilidad.js`](../client/app/accesibilidad.js) y dependen de las clases y variables CSS existentes.
+
+Para un cambio de estilo:
+
+1. Identificar si es una regla global, de un componente/pantalla o una decisión de identidad institucional; editar la hoja correspondiente y reutilizar las variables CSS existentes cuando sea posible.
+2. Mantener los selectores acotados al componente para evitar efectos involuntarios en otras vistas. Para cambios de marca, usar colores y activos aprobados por el Ayuntamiento; no sustituir el logotipo ni sus colores oficiales con valores no autorizados.
+3. Revisar escritorio y móvil, estados de foco/hover, alto contraste, texto grande, zoom y navegación por teclado. Confirmar contraste legible y que no aparezca desbordamiento horizontal.
+4. Validar el build desde `client/` con `npm run build`; documentar cambios de identidad en [identidad visual](identidad-visual.md) y registrar capturas o criterios de aceptación cuando el cambio sea parte de una entrega.
+
+No editar archivos generados en `.next/` ni dependencias en `node_modules/`; esos cambios se pierden al reconstruir o instalar.
 
 ### ¿Qué hacer si una fuente, requisito o diagrama contradice el sistema?
 
