@@ -76,7 +76,7 @@ El [HTML de muestra](doc/sketch/stitch_gu_a_de_tr_mites_municipales/code.html) c
 - **Búsqueda semántica:** queda pospuesta por falta de modelo local aprobado e infraestructura dedicada. La coincidencia textual sigue disponible.
 - **Datos y vínculos oficiales:** no se completan ni se verifican registros, requisitos, costos o enlaces sin autorización institucional.
 - **Accesibilidad:** se implementaron salto al contenido, nombres descriptivos, contraste alto y texto grande; falta una evaluación integral con teclado, lectores de pantalla, contraste automático y traducción autorizada.
-- **Pruebas:** pasan 90 pruebas Django dentro de la imagen API y 24 pruebas Node; también pasa `npm run build`. La primera ejecución de GitHub Actions falló porque el runner no tenía `pdftotext`; el workflow ya se corrigió para instalar Poppler y falta confirmar una ejecución verde. No se ha hecho E2E del candidato en EC2.
+- **Pruebas y despliegue:** pasan 90 pruebas Django, 24 pruebas Node y `npm run build`; GitHub Actions quedó verde para el commit `77a86ef`. Ese commit se desplegó en la EC2 de demostración por HTTPS/IP: API, HTML e imágenes reportan el mismo hash. En navegador se verificaron catálogo, búsqueda, ficha y mapa de OpenStreetMap (trámite 116). Se creó respaldo previo y no se sincronizaron fuentes oficiales. La instancia conserva 264 resultados cuya exactitud institucional aún debe validarse; esto no constituye aceptación ni release oficial.
 - **Seguridad:** pasan pruebas de CSRF, permisos, sesiones y aislamiento funcional. Falta una revisión externa autorizada y un plan formal de restauración y respuesta a incidentes.
 - **Datos ficticios:** están permitidos solo para demostración y deben conservarse etiquetados como no verificados.
 

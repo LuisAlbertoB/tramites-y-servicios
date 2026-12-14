@@ -4,9 +4,9 @@
 |---|---|
 | Producto | Plataforma Digital de Trámites y Servicios del Ayuntamiento Municipal de Tuxtla Gutiérrez |
 | Tipo de documento | Guía de transferencia técnica y operación |
-| Versión de esta guía | 1.3 |
+| Versión de esta guía | 1.4 |
 | Estado | Borrador de entrega para revisión y aceptación institucional |
-| Fecha de revisión | 13 de diciembre de 2026 |
+| Fecha de revisión | 14 de diciembre de 2026 |
 | Responsable receptor | Departamento de Tecnología del Ayuntamiento (por confirmar) |
 
 ## 1. Propósito y alcance
@@ -26,11 +26,12 @@ Esta entrega no certifica por sí sola la exactitud jurídica o institucional de
 
 ### 2.1 Estado revisado
 
-- El candidato funcional se publicó en `main` en `3d9a66b` (`Integra módulos y prepara candidato desplegable`). GitHub Actions detectó en su primera ejecución que el runner no tenía `pdftotext`; el workflow se corrigió en un commit posterior y la repetición sigue pendiente. Para cualquier despliegue se debe tomar el hash completo actual de `main`, no asumir que la EC2 está sincronizada.
+- El commit de ejecución del candidato es `77a86ef3ce0e032461e7b71d77ca3197651507a7`. La segunda ejecución de GitHub Actions terminó verde para ese commit. Se desplegó el 14 de diciembre de 2026 en la EC2 de demostración por HTTPS/IP; `/api/health/`, el atributo `data-release-commit` del HTML y las etiquetas OCI de API y web informan el mismo hash.
 - El manifiesto de Next.js declara la versión `0.1.0` y el paquete como privado; esto no constituye una versión oficial del producto.
-- La EC2 respondió `{"status":"ok"}` en `/api/health/`, pero no informa una revisión; el HTML tampoco presenta `data-release-commit`. Por tanto, no se ha demostrado paridad entre el candidato y producción ni se ha desplegado el commit nuevo.
+- Se creó un respaldo PostgreSQL previo a las migraciones. La prueba desde navegador confirmó catálogo y búsqueda, además de la ficha 116 con coordenadas `16.755348, -93.115470`, marcador y enlace a OpenStreetMap. No se ejecutó una prueba E2E completa de gestión interna.
+- La instancia mostró 264 resultados; no se modificaron ni sincronizaron sus datos. Su veracidad y aprobación institucional no se han certificado.
 - El XLSX municipal está versionado, pero el PDF del acuerdo y su DOCX permanecen locales, sin seguimiento en Git, pendientes de aprobación para su distribución. La sincronización de datos oficiales debe permanecer desactivada hasta resolverlo.
-- No se declara aquí un tag, paquete binario, imagen publicada ni release oficial de GitHub. La primera release requiere la aprobación descrita en la sección 10.
+- No se declara aquí un tag, paquete binario ni imagen publicada en un registry; tampoco existe una release oficial de GitHub. La primera release requiere la aprobación descrita en la sección 10.
 
 ### 2.2 Política de versionado recomendada
 
@@ -44,6 +45,7 @@ Cada release debe identificar un commit inmutable, fecha, versión de aplicació
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 1.4 | 2026-12-14 | Registra CI verde, despliegue por IP y verificación de revisión/mapa en EC2. |
 | 1.3 | 2026-12-13 | Actualiza el estado de publicación, CI, paridad de EC2 y fuentes oficiales pendientes. |
 | 1.2 | 2026-12-13 | Documenta la identificación de commit en despliegues y los resultados de validación del candidato. |
 | 1.1 | 2026-12-13 | Añade instrucciones para modificar y validar los estilos de la interfaz. |
@@ -233,7 +235,7 @@ cd ../client && npm run build
 node --test tests/detail-links.test.mjs
 ```
 
-El último comando corre desde `client/` (la ruta de prueba es relativa al directorio del cliente). Para las pruebas de sincronización PDF se requiere `poppler-utils` (`pdftotext`); el workflow de CI también instala `fonts-dejavu-core`, igual que la imagen API. El primer run del candidato descubrió la dependencia ausente en el runner; ya está añadida a CI y se debe confirmar que el nuevo run quede verde. No usar resultados de una rama o copia de trabajo diferente al commit que se va a desplegar.
+El último comando corre desde `client/` (la ruta de prueba es relativa al directorio del cliente). Para las pruebas de sincronización PDF se requiere `poppler-utils` (`pdftotext`); el workflow de CI también instala `fonts-dejavu-core`, igual que la imagen API. La CI pasó para el commit `77a86ef3ce0e032461e7b71d77ca3197651507a7`. No usar resultados de una rama o copia de trabajo diferente al commit que se va a desplegar.
 
 ### 8.2 Matriz mínima de aceptación
 
@@ -249,7 +251,7 @@ El último comando corre desde `client/` (la ruta de prueba es relativa al direc
 | Accesibilidad | Teclado, foco visible, etiquetas, lector de pantalla, contraste y zoom; registrar resultados y defectos. |
 | Navegador | Flujos completos en navegadores soportados sobre dominio/IP de staging; no confundir pruebas localhost con producción. |
 
-La ejecución de las pruebas unitarias no sustituye pruebas de aceptación institucional, evaluación de seguridad ni validación de contenido oficial. La CI de [GitHub Actions](../.github/workflows/ci.yml) ejecuta las suites backend, migraciones y cliente en cambios a `main` y pull requests. Al corte de esta guía la corrección de Poppler aún espera un resultado verde; adjuntar ese resultado, informe de aceptación y hash del commit de release.
+La ejecución de las pruebas unitarias no sustituye pruebas de aceptación institucional, evaluación de seguridad ni validación de contenido oficial. La CI de [GitHub Actions](../.github/workflows/ci.yml) ejecuta las suites backend, migraciones y cliente en cambios a `main` y pull requests. Adjuntar el resultado verde correspondiente al hash de release, informe de aceptación y evidencia de contenido validado.
 
 ## 9. Implementación, despliegue y recuperación
 
@@ -326,7 +328,9 @@ No existe una política de retención, monitoreo centralizado, SLA, rotación de
 
 La comprobación local `manage.py check --deploy` reportó advertencias de Django sobre `SECURE_HSTS_INCLUDE_SUBDOMAINS` y `SECURE_HSTS_PRELOAD`; el valor de prueba de `SECRET_KEY` también produce la advertencia esperada de clave débil. No habilitar HSTS para subdominios o preload sin confirmar que todos los subdominios institucionales usan HTTPS; repetir la comprobación con el dominio y secreto reales de staging antes de aceptar producción.
 
-La API de la EC2 de demostración responde al health check, pero no expone el commit y el HTML no identifica la revisión. No desplegar ni declarar equivalencia hasta contar con una clave SSH autorizada, publicar y verificar el commit exacto y completar una prueba desde navegador. Mantener `SYNC_OFFICIAL_DATA=0`: el PDF fuente no está publicado ni aprobado para distribución.
+El candidato `77a86ef3ce0e032461e7b71d77ca3197651507a7` está desplegado en la EC2 de demostración. La revisión de API, HTML e imágenes coincide y la prueba pública por navegador pasó para catálogo, búsqueda y mapa. El respaldo previo quedó creado por el script de despliegue. Mantener `SYNC_OFFICIAL_DATA=0`: el PDF fuente no está publicado ni aprobado para distribución. Falta validar los datos, el dominio institucional y los flujos internos antes de cualquier aceptación.
+
+La consola SSH reportó `System restart required`. No se reinició la instancia durante el despliegue; programar el reinicio en una ventana autorizada y volver a verificar salud y navegación después.
 
 ### 10.2 Puerta de aprobación del primer release
 
@@ -350,7 +354,7 @@ Hasta cerrar estas condiciones, el estado apropiado es **candidato a entrega / p
 
 ### ¿La rama `main` equivale al producto que está en la EC2?
 
-No está demostrado. El candidato funcional se publicó en `main`, pero la EC2 solo respondió estado `ok` y no devolvió revisión ni el atributo `data-release-commit`. Se requiere acceso SSH autorizado para desplegar el hash actual de `main`, y luego comparar los identificadores de API, HTML e imágenes antes de afirmar paridad.
+El runtime de la EC2 coincide con el commit de aplicación `77a86ef3ce0e032461e7b71d77ca3197651507a7`: API, HTML e imágenes exponen el mismo hash. Esto demuestra identidad de revisión, no que la información sea oficial ni que el Ayuntamiento haya aceptado el servicio; consulta `git rev-parse HEAD` para distinguir commits documentales posteriores.
 
 ### ¿Ya existe una release oficial `v1.0.0`?
 
